@@ -17,7 +17,7 @@ function ufc_donate_admin_notice() {
     if ( ufc_plugin_installed_time_donate() > strtotime( '-360 hours' )
         || '1' === get_option( 'ufc_plugin_dismiss_donate_notice' )
         || ! current_user_can( 'manage_options' )
-        || apply_filters( 'ufc_plugin_show_sticky_donate_notice', false ) ) {
+        || apply_filters( 'ufc_plugin_hide_sticky_donate_notice', false ) ) {
         return;
     }
 
@@ -36,7 +36,7 @@ function ufc_donate_admin_notice() {
 
 function ufc_dismiss_donate_admin_notice() {
 
-    if( get_option( 'ufc_plugin_no_thanks_donate_notice' ) === '1' ) {
+    if ( get_option( 'ufc_plugin_no_thanks_donate_notice' ) === '1' ) {
         if ( get_option( 'ufc_plugin_dismissed_time_donate' ) > strtotime( '-360 hours' ) ) {
             return;
         }

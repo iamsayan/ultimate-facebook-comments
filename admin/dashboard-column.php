@@ -10,7 +10,6 @@
  */
 
 function ufc_checkbox_on_column( $column, $post_id ) {
-        
     switch ( $column ) {
         case 'fb-comments':
             $options = get_option('ufc_plugin_global_options');
@@ -42,7 +41,7 @@ function ufc_checkbox_on_column( $column, $post_id ) {
 
             <div class="post-fb-com-count-wrapper"><?php echo $comments; ?></div><?php echo $fb_count; ?>
             <?php
-        break;
+            break;
         // end all case breaks
     }
 }
@@ -56,7 +55,7 @@ function ufc_post_columns_display( $columns ) {
 function ufc_post_admin_actions() {
     $options = get_option('ufc_plugin_global_options');
 
-    if( isset($options['ufc_enable_on_post_types']) ) {
+    if ( isset($options['ufc_enable_on_post_types']) ) {
         $post_types = $options['ufc_enable_on_post_types'];
         foreach ( $post_types as $ptc ) {
             add_filter( "manage_{$ptc}_posts_columns", "ufc_post_columns_display", 10, 1 );
@@ -65,7 +64,7 @@ function ufc_post_admin_actions() {
     }
 }
 
-if( isset($options['ufc_enable_fb_comment_cb']) && ($options['ufc_enable_fb_comment_cb'] == 1) ) {
+if ( isset($options['ufc_enable_fb_comment_cb']) && ($options['ufc_enable_fb_comment_cb'] == 1) ) {
     add_action( 'admin_init', 'ufc_post_admin_actions' );
 }
 

@@ -11,9 +11,9 @@
 
 $options = get_option('ufc_plugin_global_options');
 
-if( isset($options['ufc_remove_wp_comments_trace_cb']) && ($options['ufc_remove_wp_comments_trace_cb'] == 1) ) {
+if ( isset($options['ufc_remove_wp_comments_trace_cb']) && ($options['ufc_remove_wp_comments_trace_cb'] == 1) ) {
   
-    if( isset($options['ufc_fb_comment_auto_display']) && ($options['ufc_fb_comment_auto_display'] == 'replace_native_comment') ) {
+    if ( isset($options['ufc_fb_comment_auto_display']) && ($options['ufc_fb_comment_auto_display'] == 'replace_native_comment') ) {
         
         function ufc_hide_pingback_using_css() { ?>
             <style>
@@ -33,10 +33,10 @@ if( isset($options['ufc_remove_wp_comments_trace_cb']) && ($options['ufc_remove_
         function ufc_disable_comments_pings_support() {
             $post_types = get_post_types();
             foreach ( $post_types as $post_type ) {
-                if( post_type_supports( $post_type, 'comments' ) ) {
+                if ( post_type_supports( $post_type, 'comments' ) ) {
                     add_filter ( "manage_edit-{$post_type}_columns", "ufc_hide_comments_admin_columns" );
                 }
-                if( post_type_supports($post_type, 'trackbacks') ) {
+                if ( post_type_supports($post_type, 'trackbacks') ) {
                     remove_post_type_support( $post_type, 'trackbacks' );
                 }
             }
@@ -70,7 +70,7 @@ if( isset($options['ufc_remove_wp_comments_trace_cb']) && ($options['ufc_remove_
     function ufc_disable_comments_post_types_support() {
         $post_types = get_post_types();
         foreach ( $post_types as $post_type ) {
-            if( post_type_supports( $post_type, 'comments' ) ) {
+            if ( post_type_supports( $post_type, 'comments' ) ) {
                 remove_post_type_support( $post_type, 'comments' );
                 remove_post_type_support( $post_type, 'trackbacks' );
             }
@@ -92,7 +92,7 @@ if( isset($options['ufc_remove_wp_comments_trace_cb']) && ($options['ufc_remove_
     // Redirect any user trying to access comments page
     function ufc_disable_comments_admin_menu_redirect() {
         global $pagenow;
-        if ( $pagenow === 'edit-comments.php'|| $pagenow === 'options-discussion.php' ) {
+        if ( $pagenow === 'edit-comments.php' || $pagenow === 'options-discussion.php' ) {
             wp_safe_redirect( admin_url() );
             exit;
         }

@@ -28,7 +28,7 @@ function ufc_comment_create_ajax_request_handler() {
     $post_id         = sanitize_text_field( $_POST['postID'] );
     $title           = sanitize_text_field( $_POST['postTitle'] );
     
-    if( isset( $_POST['parentCommentID'] ) ) {
+    if ( isset( $_POST['parentCommentID'] ) ) {
         $parentCommentID = sanitize_text_field( $_POST['parentCommentID'] );
     }
 
@@ -40,16 +40,16 @@ function ufc_comment_create_ajax_request_handler() {
     $appsecret_proof = hash_hmac( 'sha256', $access_token, $options['ufc_facebook_comments_app_secret'] );
     // Make API request
     $response = wp_remote_get( add_query_arg( array( 
-		'id' => urlencode( get_permalink( $post_id ) ),
-        'access_token' => $access_token,
+		'id'              => urlencode( get_permalink( $post_id ) ),
+        'access_token'    => $access_token,
         'appsecret_proof' => $appsecret_proof,
-		'fields' => 'engagement,og_object'
+		'fields'          => 'engagement,og_object',
     ), 'https://graph.facebook.com/' . UFC_FB_SDK_VERSION . '/' ), array( 'httpversion' => '1.1' ) );
     
     // Check the response code
 	$response_code = wp_remote_retrieve_response_code( $response ); // log this for API issues
     // Bail out early if there are any errors.
-    if( 200 != $response_code || is_wp_error( $response ) ) {
+    if ( 200 != $response_code || is_wp_error( $response ) ) {
         return false;
     }
     // set response body
@@ -59,7 +59,7 @@ function ufc_comment_create_ajax_request_handler() {
     
     //error_log( print_r( $data, TRUE ) );
     
-    if( !empty( $data ) ) {
+    if ( ! empty( $data ) ) {
         if ( $object_id == '' || $object_id == 'null' || $object_id == 0 ) {
             if ( isset( $data->og_object->id ) ) {
                 update_post_meta( $post_id, '_post_fb_comment_object_id', sanitize_text_field( $data->og_object->id ) );
@@ -96,10 +96,10 @@ function ufc_comment_create_ajax_request_handler() {
     $post_link = get_permalink( $post_id );
     
     $commentLabel = __( 'comment', 'ultimate-facebook-comments' );
-	if( isset( $parentCommentID ) ) {
+	if ( isset( $parentCommentID ) ) {
 		$commentLabel = __( 'reply', 'ultimate-facebook-comments' );
     }
-    if( empty( $commentText ) ) {
+    if ( empty( $commentText ) ) {
         $commentText = __( 'A photo is published as facebook comment.', 'ultimate-facebook-comments' );
     }
     $blogurl = get_bloginfo( 'url' );
@@ -137,14 +137,14 @@ function ufc_comment_create_ajax_request_handler() {
     $emailBody = stripslashes( htmlspecialchars_decode( $emailBody ) );
     $recipient = array();
     $recipient = explode( ',', $emailRecipient );
-    if( isset($options['ufc_enable_fbcn_author_cb']) && ($options['ufc_enable_fbcn_author_cb'] == 1) ) {
-        if( !in_array( $post_author->data->user_email, $recipient ) ) {
+    if ( isset($options['ufc_enable_fbcn_author_cb']) && ($options['ufc_enable_fbcn_author_cb'] == 1) ) {
+        if ( ! in_array( $post_author->data->user_email, $recipient ) ) {
             $recipient[] = $post_author->data->user_email;
         }
     }
     $subject = $emailSubject;
     $body = $emailBody;
-    if ( isset($options['ufc_fbcn_template']) && ($options['ufc_fbcn_template'] == 'template_one') ) {
+    if ( isset( $options['ufc_fbcn_template'] ) && ( $options['ufc_fbcn_template'] == 'template_one' ) ) {
         $body = '<div style="padding: 18px;font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, apple color emoji, segoe ui emoji, segoe ui symbol;background-color: #E4F2FD;border: 1px solid #C6D9E9;line-height: 1.6em;" class="post">
             <table style="width: 100%;" class="post-details">
                 <tr>
@@ -179,7 +179,7 @@ function ufc_comment_create_ajax_request_handler() {
     $body = apply_filters( 'ufc_custom_email_template', $body );
     $headers = array( 'Content-Type: text/html; charset=UTF-8', 'From: ' . $emailName . ' <' . $emailFrom . '>' . "\r\n" );
 
-    if( isset($options['ufc_enable_fbc_notification_cb']) && ($options['ufc_enable_fbc_notification_cb'] == 1) ) {
+    if ( isset( $options['ufc_enable_fbc_notification_cb'] ) && ( $options['ufc_enable_fbc_notification_cb'] == 1 ) ) {
         wp_mail( $recipient, $subject, $body, $headers );
     }
 
@@ -202,16 +202,16 @@ function ufc_comment_remove_ajax_request_handler() {
     
     // Make API request
     $response = wp_remote_get( add_query_arg( array( 
-		'id' => urlencode( get_permalink( $post_id ) ),
-        'access_token' => $access_token,
+		'id'              => urlencode( get_permalink( $post_id ) ),
+        'access_token'    => $access_token,
         'appsecret_proof' => $appsecret_proof,
-		'fields' => 'engagement,og_object'
+		'fields'          => 'engagement,og_object',
     ), 'https://graph.facebook.com/' . UFC_FB_SDK_VERSION . '/' ), array( 'httpversion' => '1.1' ) );
     
     // Check the response code
 	$response_code = wp_remote_retrieve_response_code( $response ); // log this for API issues
     // Bail out early if there are any errors.
-    if( 200 != $response_code || is_wp_error( $response ) ) {
+    if ( 200 != $response_code || is_wp_error( $response ) ) {
         return false;
     }
     // set response body
@@ -219,7 +219,7 @@ function ufc_comment_remove_ajax_request_handler() {
     // Return the json decoded content.
     $data = json_decode( $response_body );
     
-    if( !empty( $data ) ) {
+    if ( ! empty( $data ) ) {
         if ( $object_id == '' || $object_id == 'null' || $object_id == 0 ) {
             if ( isset( $data->og_object->id ) ) {
                 update_post_meta( $post_id, '_post_fb_comment_object_id', sanitize_text_field( $data->og_object->id ) );
@@ -252,4 +252,4 @@ function ufc_comment_remove_ajax_request_handler() {
     exit;
 }
 
-?>
+

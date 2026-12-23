@@ -1,9 +1,9 @@
 === Ultimate Social Comments - Email Notification & Lazy Load ===
-Contributors: Infosatech
+Contributors: infosatech
 Tags: facebook comments, comments, facebook, lazy comments, pagespeed
 Requires at least: 4.6
-Tested up to: 5.3
-Stable tag: 1.4.5
+Tested up to: 5.9
+Stable tag: 1.4.8
 Requires PHP: 5.6
 Donate link: http://bit.ly/2I0Gj60
 License: GPLv3
@@ -25,7 +25,7 @@ If you’re running a blog of any kind, you’re probably looking to build an on
 * **Lazy Load Facebook scripts and comments only after clicking a button or scrolling down.**
 * **Translation ready!**
 * **Live Facebook Comment Count**.
-* **Email Notification**.
+* **Free Email Notification**.
 * Adjust number of comments, color scheme, language, width, sorting order, bg color, comments URL, comments box title etc.
 * 3 different Facebook comments loading methods.
 * Customize button label.
@@ -139,6 +139,26 @@ Displays/echos the facebook comments count:
 
 == Changelog ==
 
+= 1.4.8 =
+Release Date: March 28, 2022
+
+* Fixed Typo.
+
+= 1.4.7 =
+Release Date: March 27, 2022
+
+* Updated: Facebook SDK Version to v13.0.
+* Tested with WordPress 5.9.
+
+= 1.4.6 =
+Release Date: June 28, 2020
+
+* Updated: Facebook SDK Version to v7.0.
+* Twaek: Auto Fetch Comment Count on every Post Save Action.
+* Tweak: Added Reset button warnings.
+* Fixed: Some typos.
+* Tested with WordPress 5.4.
+
 = 1.4.5 =
 Release Date: November 11, 2019
 
@@ -205,6 +225,3 @@ Release Date: March 9, 2019
 * View the <a href="https://plugins.svn.wordpress.org/ultimate-facebook-comments/trunk/changelog.txt" target="_blank">Changelog</a> file.
 
 == Upgrade Notice ==
-
-= 1.4.0 =
-In this release, various improvements and bug fixes has been introduced.

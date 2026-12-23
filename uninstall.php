@@ -11,13 +11,13 @@
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 
 // Make sure that we are uninstalling
-if ( !defined( 'WP_UNINSTALL_PLUGIN' ) ) 
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) 
     exit();
 
 // Leave no trail
 $plugin_option = 'ufc_plugin_global_options';
 
-if ( !is_multisite() ) {
+if ( ! is_multisite() ) {
 	
     $options = get_option( $plugin_option );
 	
@@ -26,7 +26,6 @@ if ( !is_multisite() ) {
 		// Remove all plugin settings
 		delete_option( $plugin_option );
 	}
-
 } else { 
 
 	// This is a multisite

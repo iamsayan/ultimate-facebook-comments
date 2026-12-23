@@ -21,9 +21,9 @@ function ufc_show_page() {
 }
 
 function ufc_menu_item_options() {
-    add_menu_page( __( 'Ultimate Facebook Comments', 'ultimate-facebook-comments' ), __( 'FB Comments', 'ultimate-facebook-comments' ), 'manage_options', 'ultimate-facebook-comments', 'ufc_show_page' , 'dashicons-facebook', 100 );
+    add_menu_page( __( 'Ultimate Social Comments', 'ultimate-facebook-comments' ), __( 'FB Comments', 'ultimate-facebook-comments' ), 'manage_options', 'ultimate-facebook-comments', 'ufc_show_page' , 'dashicons-facebook', 100 );
 }
 
-if( !is_network_admin() ) {
+if ( ! is_network_admin() ) {
     add_action( 'admin_menu', 'ufc_menu_item_options' );
 }

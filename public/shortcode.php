@@ -15,44 +15,44 @@ add_shortcode( 'ufc-fbc-count', 'ufc_load_fb_comments_count_shortcode' );
 function ufc_load_fb_comments_shortcode( $atts ) {
     global $post;
 
-    if( ! is_object( $post ) ) {
+    if ( ! is_object( $post ) ) {
         return;
     }
 
-    if( ufc_check_is_amp_page() ) {
+    if ( ufc_check_is_amp_page() ) {
         return;
     }
 
     $options = get_option( 'ufc_plugin_global_options' );
 
-    if( empty( $options['ufc_facebook_comments_app_id'] ) ) {
+    if ( empty( $options['ufc_facebook_comments_app_id'] ) ) {
         return;
     }
     
-    if( $options['ufc_load_fb_comment_url'] == 'default' ) {
+    if ( $options['ufc_load_fb_comment_url'] == 'default' ) {
         $url = get_permalink( $post->ID );
         if ( $url == '' ) {
             $url = html_entity_decode( esc_url( ufc_get_site_http_protocol() . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"] ) );
         }
-    } elseif( $options['ufc_load_fb_comment_url'] == 'homepage' ) {
+    } elseif ( $options['ufc_load_fb_comment_url'] == 'homepage' ) {
         $url = get_home_url();
-    } elseif( $options['ufc_load_fb_comment_url'] == 'custom_url' ) {
-        $url = !empty($options['ufc_load_fb_comment_custom_url']) ? $options['ufc_load_fb_comment_custom_url'] : get_permalink( $post->ID );
+    } elseif ( $options['ufc_load_fb_comment_url'] == 'custom_url' ) {
+        $url = ! empty($options['ufc_load_fb_comment_custom_url']) ? $options['ufc_load_fb_comment_custom_url'] : get_permalink( $post->ID );
     }
 
     $url = apply_filters( 'ufc_facebook_comments_load_target_url', $url, $post );
 
     $tag = isset($options['ufc_fb_comment_title_html_tag']) ? $options['ufc_fb_comment_title_html_tag'] : 'div';
-    $no = !empty($options['ufc_no_of_fb_comments']) ? $options['ufc_no_of_fb_comments'] : '10';
-    $width = !empty($options['ufc_fb_comment_box_width']) ? $options['ufc_fb_comment_box_width'] : '100%';
+    $no = ! empty($options['ufc_no_of_fb_comments']) ? $options['ufc_no_of_fb_comments'] : '10';
+    $width = ! empty($options['ufc_fb_comment_box_width']) ? $options['ufc_fb_comment_box_width'] : '100%';
 
     $credit = '';
-    if( isset( $options['ufc_enable_promo_cb'] ) ) {
+    if ( isset( $options['ufc_enable_promo_cb'] ) ) {
         $credit = $options['ufc_enable_promo_cb'];
     }
 
     $consent = '';
-    if( isset( $options['ufc_fb_comment_consent_notice_cb'] ) ) {
+    if ( isset( $options['ufc_fb_comment_consent_notice_cb'] ) ) {
         $consent = $options['ufc_fb_comment_consent_notice_cb'];
     }
 
@@ -78,23 +78,23 @@ function ufc_load_fb_comments_shortcode( $atts ) {
 		), $atts, 'ufc-fb-comments' );
 
     $html = '';
-    if( !empty( $atts['title'] ) ) {
+    if ( ! empty( $atts['title'] ) ) {
         $html .= '<'. $atts['tag'] .' id="fbc-comments-text" class="'. $atts['title_class'] .'" style="margin-bottom:15px;text-align:' . $atts['title_align'] . ';">' . $atts['title'] . '</'. $atts['tag'] .'>';
     }
     $html .= '<div id="ufc-button-div" style="text-align: center; display: none;"><button id="ufc-button" class="' . $atts['button_class'] . '">' . $atts['button_text'] . '</button></div>';
     $html .= '<div id="fbc-comments-div" class="fb-comments" data-notify="true" data-colorscheme="' . $atts['color_scheme'] . '" data-href="' . $atts['url'] . '" data-numposts="' . $atts['num_comments'] . '" data-order-by="' . $atts['order_by'] . '" data-width="' . $atts['width'] . '"></div>';
  
-    if( isset( $atts['credit'] ) && ( $atts['credit'] == 1 ) ) {
+    if ( isset( $atts['credit'] ) && ( $atts['credit'] == 1 ) ) {
         $html .= '<div id="poweredby" style="text-align: center;font-size: 12px;">Powered by <a href="https://wordpress.org/plugins/ultimate-facebook-comments/" target="_blank" style="color:inherit;text-decoration:none">Ultimate Facebook Comments</a></div>';
     }
     
     $get_bgcolor = '';
-    if ( !empty( $atts['color'] ) ) {
+    if ( ! empty( $atts['color'] ) ) {
         $get_bgcolor = 'background-color:' . $atts['color'];
     }
 
     $cookie_consent = '';
-    if( isset( $atts['consent'] ) && ( $atts['consent'] == 1 ) ) {
+    if ( isset( $atts['consent'] ) && ( $atts['consent'] == 1 ) ) {
         $cookie_consent = '<div id="consent-notice" class="ufc-consent" style="display: none;">
         <p style="text-align:center;line-height:0.2;color:red;font-size:15px;"><strong>' . esc_html($options['ufc_fb_comment_consent_notice_title']) . '</strong></p>
         <p style="font-size:12px;color:#5e5e5e;">' . esc_html($options['ufc_fb_comment_consent_notice_msg']) . '</p>
@@ -174,4 +174,4 @@ function ufc_load_fb_comments_count_shortcode( $atts ) {
     echo get_fb_comment_count( $atts['id'] );
 }
 
-?>
+

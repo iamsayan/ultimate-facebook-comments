@@ -17,7 +17,7 @@ function ufc_rating_admin_notice() {
     if ( ufc_plugin_get_installed_time() > strtotime( '-240 hours' )
         || '1' === get_option( 'ufc_plugin_dismiss_rating_notice' )
         || ! current_user_can( 'manage_options' )
-        || apply_filters( 'ufc_plugin_show_sticky_notice', false ) ) {
+        || apply_filters( 'ufc_plugin_hide_sticky_notice', false ) ) {
         return;
     }
 
@@ -36,7 +36,7 @@ function ufc_rating_admin_notice() {
 
 function ufc_dismiss_rating_admin_notice() {
 
-    if( get_option( 'ufc_plugin_no_thanks_rating_notice' ) === '1' ) {
+    if ( get_option( 'ufc_plugin_no_thanks_rating_notice' ) === '1' ) {
         if ( get_option( 'ufc_plugin_dismissed_time' ) > strtotime( '-168 hours' ) ) {
             return;
         }

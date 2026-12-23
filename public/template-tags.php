@@ -14,7 +14,7 @@ function get_fb_comment_count( $post_id = null ) {
     if ( ! $post_id ) {
 
         global $post;
-        if( ! is_object( $post ) ) {
+        if ( ! is_object( $post ) ) {
             return;
         }
 
@@ -25,7 +25,7 @@ function get_fb_comment_count( $post_id = null ) {
     $count = get_post_meta( $post_id, '_post_fb_comment_count', true );
     if ( ( isset( $options['ufc_fb_comment_auto_display'] ) && $options['ufc_fb_comment_auto_display'] != 'replace_native_comment' ) && comments_open( $post_id ) ) {
         $wpc_count = get_comments_number( $post_id );
-        if( apply_filters( 'ufc_comment_count_merge_wpc', true ) ) {
+        if ( apply_filters( 'ufc_comment_count_merge_wpc', true ) ) {
             $count = $count + $wpc_count;
         }
     }

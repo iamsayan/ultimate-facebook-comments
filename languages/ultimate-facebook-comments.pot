@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Ultimate Facebook Comments\n"
-"POT-Creation-Date: 2019-11-12 09:26+0530\n"
+"POT-Creation-Date: 2020-06-28 23:51+0530\n"
 "PO-Revision-Date: 2019-03-13 16:22+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -69,31 +69,31 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
-#: admin/dashboard-column.php:28
+#: admin/dashboard-column.php:27
 msgid " comment"
 msgstr ""
 
-#: admin/dashboard-column.php:31
+#: admin/dashboard-column.php:30
 msgid "No comments"
 msgstr ""
 
-#: admin/dashboard-column.php:34
+#: admin/dashboard-column.php:33
 msgid " comments"
 msgstr ""
 
-#: admin/dashboard-column.php:38
+#: admin/dashboard-column.php:37
 msgid "Enabled"
 msgstr ""
 
-#: admin/dashboard-column.php:40
+#: admin/dashboard-column.php:39
 msgid "Disabled"
 msgstr ""
 
-#: admin/dashboard-column.php:51
+#: admin/dashboard-column.php:50
 msgid "Facebook Comments"
 msgstr ""
 
-#: admin/dashboard-edit-screen.php:25 admin/loader.php:24
+#: admin/dashboard-edit-screen.php:25
 msgid "Ultimate Facebook Comments"
 msgstr ""
 
@@ -153,6 +153,11 @@ msgstr ""
 
 #: admin/install.php:34
 msgid "View App Secret"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+#: admin/loader.php:24
+msgid "Ultimate Social Comments"
 msgstr ""
 
 #: admin/loader.php:24
@@ -670,7 +675,7 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
-#: admin/settings/settings-page.php:24 ultimate-facebook-comments.php:173
+#: admin/settings/settings-page.php:24 ultimate-facebook-comments.php:172
 msgid "Settings"
 msgstr ""
 
@@ -929,7 +934,7 @@ msgid ""
 "exporting the settings on another site using the form above."
 msgstr ""
 
-#: admin/settings/settings-page.php:149 admin/settings/settings-page.php:155
+#: admin/settings/settings-page.php:149
 msgid "Reset Settings"
 msgstr ""
 
@@ -998,16 +1003,12 @@ msgstr ""
 msgid "Comments for "
 msgstr ""
 
-#: ultimate-facebook-comments.php:182
+#: ultimate-facebook-comments.php:181
 msgid "Support"
 msgstr ""
 
-#: ultimate-facebook-comments.php:183
+#: ultimate-facebook-comments.php:182
 msgid "Donate"
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Ultimate Social Comments"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
@@ -1026,5 +1027,5 @@ msgid "Sayan Datta"
 msgstr ""
 
 #. Author URI of the plugin/theme
-msgid "https://sayandatta.com"
+msgid "https://www.sayandatta.in"
 msgstr ""
